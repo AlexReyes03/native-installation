@@ -1,13 +1,24 @@
 {
-    "name": "Instalación nativa y cámara",
-    "short_name": "Cámara PWA",
-    "start_url": "./",
-    "scope": "./",
-    "display": "standalone",
-    "background_color": "#f8fafc",
-    "theme_color": "#1e3a8a",
-    "icons": [
-        {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-        {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png"}
-    ]
+  "name": "Inspección Visual PWA",
+  "short_name": "InspecciónPWA",
+  "description": "Captura de evidencia fotográfica con acceso consciente a cámara.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }

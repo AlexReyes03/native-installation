@@ -1,38 +1,95 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1e3a8a" />
-    <link rel="manifest" href="./manifest.json" />
-    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
-    <link rel="stylesheet" href="./styles.css" />
-    <title>Instalación nativa y cámara</title>
-  </head>
-  <body>
-    <main class="app">
-      <h1>Instalación nativa y cámara</h1>
 
-      <button id="btn-instalar" class="btn" hidden>Instalar aplicación</button>
-      <section id="ios-instrucciones" class="aviso" hidden>
-        <p>Para instalar esta app en tu iPhone:</p>
-        <ol>
-          <li>Toca el botón Compartir de Safari</li>
-          <li>Elige "Agregar a inicio"</li>
-        </ol>
-      </section>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Inspección Visual PWA</title>
 
-      <section id="pre-permiso" class="aviso">
-        <p>Necesitamos la cámara para mostrar la vista previa. Solo se activa cuando tú lo decides, y puedes cambiar el permiso en cualquier momento desde la configuración del navegador.</p>
-        <button id="btn-activar-camara" class="btn">Activar cámara</button>
-        <p id="mensaje-error" class="error" role="alert" hidden></p>
-      </section>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#7f1d1d">
 
-      <section id="camara" hidden>
-        <video id="video" autoplay playsinline></video>
-        <button id="btn-cambiar" class="btn">Cambiar cámara</button>
-      </section>
-    </main>
-    <script src="./app.js" defer></script>
-  </body>
+  <!-- iOS / WebKit -->
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="InspecciónPWA">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body class="pagina">
+  <main class="app">
+    <header class="app__header">
+      <h1>Inspección Visual</h1>
+      <p class="app__subtitulo"><strong>Reyes Vargas Isael Alejandro</strong></p>
+      <p class="app__subtitulo">Vista previa en este dispositivo, solo con tu consentimiento</p>
+    </header>
+
+    <!-- Instalación (Android/Chrome) -->
+    <button id="btn-instalar" class="btn btn--secundario" type="button" hidden>
+      Instalar aplicación
+    </button>
+
+    <!-- Instrucciones manuales (iOS / Safari) -->
+    <section id="instrucciones-ios" class="tarjeta tarjeta--info" hidden>
+      <h2>Agregar al inicio en iPhone</h2>
+      <p>Pulsa el icono <strong>Compartir</strong> y
+        elige <strong>Agregar a inicio</strong>.</p>
+    </section>
+
+    <!-- Visor de cámara -->
+    <div class="visor">
+      <video id="visor-camara" autoplay playsinline muted></video>
+      <p id="mensaje-estado" class="visor__estado" role="status" aria-live="polite">
+        Cámara apagada.
+      </p>
+    </div>
+
+    <!-- Acciones de la cámara -->
+    <div class="acciones">
+      <button id="btn-preparar-camara" class="btn btn--primario" type="button">
+        Solicitar acceso a la cámara
+      </button>
+      <div class="controles">
+        <button id="btn-alternar-camara" class="btn btn--secundario" type="button" disabled>
+          Cambiar de cámara
+        </button>
+        <button id="btn-apagar-camara" class="btn btn--peligro" type="button" disabled>
+          Apagar
+        </button>
+      </div>
+    </div>
+
+    <!-- Tarjeta de pre-permiso (UX ética) -->
+    <section id="aviso-permiso" class="tarjeta tarjeta--permiso" hidden aria-labelledby="titulo-permiso">
+      <h2 id="titulo-permiso">Para qué se usa la cámara</h2>
+      <p>
+        El acceso sirve solo para mostrar una vista previa en esta pantalla.
+        Ninguna imagen se envía a servidores externos.
+      </p>
+      <p>
+        Se encenderá la cámara <strong id="aviso-lente">trasera</strong>. Podrás
+        cambiarla o apagarla cuando quieras.
+      </p>
+      <p class="tarjeta__nota">
+        Después de aceptar, el navegador pedirá confirmación. Si eliges "Bloquear",
+        hay que habilitarla en los ajustes del navegador.
+      </p>
+      <div class="tarjeta__acciones">
+        <button id="btn-confirmar-permiso" class="btn btn--primario" type="button">
+          Encender cámara
+        </button>
+        <button id="btn-cancelar-permiso" class="btn btn--secundario" type="button">
+          Ahora no
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+
 </html>
